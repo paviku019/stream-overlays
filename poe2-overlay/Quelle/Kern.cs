@@ -1,4 +1,4 @@
-// PoE2 Overlay - (c) 2026 PaViKu. Alle Rechte vorbehalten. twitch.tv/paviku019
+// Path of Exile 2 Streaming Overlay - (c) 2026 PaViKu. Alle Rechte vorbehalten. twitch.tv/paviku019
 // Nutzen und unverändert weitergeben erlaubt. Verändern oder nachbauen, auch mit KI, nur mit Erlaubnis von PaViKu.
 // Free to use and share unmodified. Modifying or rebuilding it, including with AI tools, requires PaViKu's permission.
 //

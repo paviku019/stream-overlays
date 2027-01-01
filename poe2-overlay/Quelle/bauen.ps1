@@ -1,7 +1,7 @@
-﻿# PoE2 Overlay - (c) 2026 PaViKu. Alle Rechte vorbehalten. Verändern nur mit Erlaubnis. twitch.tv/paviku019
-# Baut aus den Dateien in diesem Ordner die "PoE2 Overlay.exe" im Ordner darueber.
+﻿# Path of Exile 2 Streaming Overlay - (c) 2026 PaViKu. Alle Rechte vorbehalten. Verändern nur mit Erlaubnis. twitch.tv/paviku019
+# Baut aus den Dateien in diesem Ordner die "Path of Exile 2 Streaming Overlay.exe" im Ordner darueber.
 $ErrorActionPreference = 'Stop'
-$ziel = Join-Path (Split-Path $PSScriptRoot) 'PoE2 Overlay.exe'
+$ziel = Join-Path (Split-Path $PSScriptRoot) 'Path of Exile 2 Streaming Overlay.exe'
 $csc = "$env:windir\Microsoft.NET\Framework64\v4.0.30319\csc.exe"
 Push-Location $PSScriptRoot
 try {

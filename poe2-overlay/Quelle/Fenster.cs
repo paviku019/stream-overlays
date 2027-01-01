@@ -1,4 +1,4 @@
-// PoE2 Overlay - (c) 2026 PaViKu. Alle Rechte vorbehalten. twitch.tv/paviku019
+// Path of Exile 2 Streaming Overlay - (c) 2026 PaViKu. Alle Rechte vorbehalten. twitch.tv/paviku019
 // Nutzen und unverändert weitergeben erlaubt. Verändern oder nachbauen, auch mit KI, nur mit Erlaubnis von PaViKu.
 // Free to use and share unmodified. Modifying or rebuilding it, including with AI tools, requires PaViKu's permission.
 //
@@ -20,8 +20,8 @@ using System.Threading;
 using System.Web.Script.Serialization;
 using System.Windows.Forms;
 
-[assembly: AssemblyTitle("PoE2 Overlay")]
-[assembly: AssemblyProduct("PoE2 Overlay")]
+[assembly: AssemblyTitle("Path of Exile 2 Streaming Overlay")]
+[assembly: AssemblyProduct("Path of Exile 2 Streaming Overlay")]
 [assembly: AssemblyCompany("PaViKu")]
 [assembly: AssemblyCopyright("© 2026 PaViKu. Alle Rechte vorbehalten.")]
 [assembly: AssemblyDescription("Verändern nur mit Erlaubnis von PaViKu, auch mit KI.")]
@@ -257,7 +257,7 @@ public static class Program
             try { server.Start(); }
             catch (HttpListenerException)
             {
-                MessageBox.Show(string.Join("\n\n", Texte.Alle.Values.Select(t => string.Format(t["belegt"], port))), "PoE2 Overlay");
+                MessageBox.Show(string.Join("\n\n", Texte.Alle.Values.Select(t => string.Format(t["belegt"], port))), "Path of Exile 2 Streaming Overlay");
                 return;
             }
             using (StreamReader r = new StreamReader(Assembly.GetExecutingAssembly().GetManifestResourceStream("overlay.html"), Encoding.UTF8))
@@ -320,7 +320,7 @@ public class Fenster : Form
 
     public Fenster()
     {
-        Text = "PoE2 Overlay";
+        Text = "Path of Exile 2 Streaming Overlay";
         BackColor = Grund;
         AutoScaleMode = AutoScaleMode.None;
         StartPosition = FormStartPosition.CenterScreen;
@@ -444,7 +444,7 @@ public class Fenster : Form
 
         Welle(new RectangleF(-(platz.Width / s), 0, platz.Width / s * 3, Hoehe + 400), Grund, Color.FromArgb(74, 36, 128), Color.FromArgb(14, 86, 100), .5, 62);
         g.DrawImage(logo, new RectangleF(16, 9, 32, 32));
-        Schrift("PoE2 Overlay", Titel(22), Color.White, new RectangleF(54, 8, 390, 34), StringAlignment.Near, StringAlignment.Center);
+        Schrift("Path of Exile 2 Streaming Overlay", Titel(17.5f), Color.White, new RectangleF(54, 8, 390, 34), StringAlignment.Near, StringAlignment.Center);
         string[] sprachen = { "de", "en", "es" }, namen = { "Deutsch", "English", "Español" };
         for (int i = 0; i < 3; i++)
         {

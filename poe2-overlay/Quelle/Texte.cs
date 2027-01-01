@@ -1,4 +1,4 @@
-// PoE2 Overlay - (c) 2026 PaViKu. Alle Rechte vorbehalten. twitch.tv/paviku019
+// Path of Exile 2 Streaming Overlay - (c) 2026 PaViKu. Alle Rechte vorbehalten. twitch.tv/paviku019
 // Nutzen und unverändert weitergeben erlaubt. Verändern oder nachbauen, auch mit KI, nur mit Erlaubnis von PaViKu.
 // Free to use and share unmodified. Modifying or rebuilding it, including with AI tools, requires PaViKu's permission.
 //
@@ -82,9 +82,9 @@ public static class Texte
             { "test", "Effekte testen" }, { "test_i", "Spielt Level-up, Rekord und Tod einmal im Overlay in OBS ab.\nAchtung: Wenn du live bist, sehen das auch deine Zuschauer." },
             { "s3", "Vor jedem Stream" }, { "s3_i", "Dieses Programm starten und offen lassen. Hast du es mal vergessen, rechnet es die Zeit beim nächsten Start nach." },
             { "twitch", "PaViKu live auf Twitch" }, { "schliessen", "Schließen" }, { "rechte_t", "Rechte anzeigen" },
-            { "rechte", "PoE2 Overlay\n© 2026 PaViKu. Alle Rechte vorbehalten." },
+            { "rechte", "Path of Exile 2 Streaming Overlay\n© 2026 PaViKu. Alle Rechte vorbehalten." },
             { "ggg", "Kein offizielles Produkt von Grinding Gear Games. Das Programm liest nur die Textdatei Client.txt mit und verändert nichts am Spiel." },
-            { "belegt", "Das PoE2 Overlay kann nicht starten, weil schon ein anderes Overlay läuft (Port {0}).\nSchließe das andere Fenster und starte noch einmal." } } },
+            { "belegt", "Path of Exile 2 Streaming Overlay kann nicht starten, weil schon ein anderes Overlay läuft (Port {0}).\nSchließe das andere Fenster und starte noch einmal." } } },
         { "en", new Dictionary<string, string> {
             { "sprache_i", "Language for this window and for the overlay on stream" },
             { "lvl", "Lvl" },
@@ -158,9 +158,9 @@ public static class Texte
             { "test", "Test effects" }, { "test_i", "Plays level-up, record and death once in the overlay in OBS.\nCareful: if you are live, your viewers will see it too." },
             { "s3", "Before every stream" }, { "s3_i", "Start this program and leave it open. If you forget it once, it adds the missing time on the next start." },
             { "twitch", "PaViKu live on Twitch" }, { "schliessen", "Close" }, { "rechte_t", "Show rights" },
-            { "rechte", "PoE2 Overlay\n© 2026 PaViKu. All rights reserved." },
+            { "rechte", "Path of Exile 2 Streaming Overlay\n© 2026 PaViKu. All rights reserved." },
             { "ggg", "Not an official Grinding Gear Games product. The program only reads the text file Client.txt and changes nothing in the game." },
-            { "belegt", "PoE2 Overlay cannot start because another overlay is already running (port {0}).\nClose the other window and try again." } } },
+            { "belegt", "Path of Exile 2 Streaming Overlay cannot start because another overlay is already running (port {0}).\nClose the other window and try again." } } },
         { "es", new Dictionary<string, string> {
             { "sprache_i", "Idioma de esta ventana y del overlay en el stream" },
             { "lvl", "Nv." },
@@ -234,9 +234,9 @@ public static class Texte
             { "test", "Probar efectos" }, { "test_i", "Muestra una vez subida de nivel, récord y muerte en el overlay de OBS.\nCuidado: si estás en directo, tus espectadores también lo verán." },
             { "s3", "Antes de cada stream" }, { "s3_i", "Inicia este programa y déjalo abierto. Si lo olvidas, suma el tiempo que falta en el próximo inicio." },
             { "twitch", "PaViKu en directo en Twitch" }, { "schliessen", "Cerrar" }, { "rechte_t", "Ver derechos" },
-            { "rechte", "PoE2 Overlay\n© 2026 PaViKu. Todos los derechos reservados." },
+            { "rechte", "Path of Exile 2 Streaming Overlay\n© 2026 PaViKu. Todos los derechos reservados." },
             { "ggg", "No es un producto oficial de Grinding Gear Games. El programa solo lee el archivo de texto Client.txt y no cambia nada en el juego." },
-            { "belegt", "PoE2 Overlay no puede iniciarse porque ya hay otro overlay en marcha (puerto {0}).\nCierra la otra ventana e inténtalo de nuevo." } } }
+            { "belegt", "Path of Exile 2 Streaming Overlay no puede iniciarse porque ya hay otro overlay en marcha (puerto {0}).\nCierra la otra ventana e inténtalo de nuevo." } } }
     };
 
     // Rechte-Hinweis, immer Deutsch und Englisch
