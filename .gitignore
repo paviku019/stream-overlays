@@ -1,0 +1,25 @@
+# Fertige Programme gehören in die GitHub-Releases, nicht in den Quelltext
+*.exe
+*.pdb
+
+# Persönliche Daten und Spielstände der Programme
+daten.json
+daten.json.*
+einstellungen.json
+sicherung-*.json
+20[0-9][0-9]-[0-9][0-9]-[0-9][0-9].json
+*.log
+Client.txt
+
+# Zugangsdaten
+.env
+.env.*
+*.key
+*.pem
+*.pfx
+
+# Windows und Editoren
+Thumbs.db
+desktop.ini
+.vs/
+.vscode/

@@ -1,0 +1,163 @@
+<!doctype html><meta charset="utf-8">
+<!--
+PoE2 Overlay - (c) 2026 PaViKu. Alle Rechte vorbehalten. twitch.tv/paviku019
+Nutzen und unverändert weitergeben erlaubt. Verändern oder nachbauen, auch mit KI, nur mit Erlaubnis von PaViKu.
+Free to use and share unmodified. Modifying or rebuilding it, including with AI tools, requires PaViKu's permission.
+-->
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&display=swap');
+*{box-sizing:border-box}
+body{margin:0;background:transparent;font-family:Cinzel,Georgia,serif;color:var(--text)}
+/* the four colour themes, same values as in Fenster.cs */
+:root{--bg:18,11,28;--w1:#4b2a80;--w2:#12626e;--rand:#7a56b8;--text:#efe8f7;--grau:#b3a3cc;--lv:#4fd6df;--bar:#5a35a0;--rot:#ff6f60}
+:root.gold{--bg:14,11,9;--w1:#4a3214;--w2:#2e1c10;--rand:#8a6a34;--text:#f3e7cb;--grau:#a89877;--lv:#f0c66a;--bar:#7a5520;--rot:#e0503c}
+:root.blau{--bg:10,17,28;--w1:#1d3f6b;--w2:#35506b;--rand:#5b83b0;--text:#e8eef5;--grau:#9fb2c6;--lv:#8cc4f5;--bar:#2f5f94}
+:root.gruen{--bg:11,19,15;--w1:#1f4f3a;--w2:#3a4f2a;--rand:#5c8f6f;--text:#edf3e8;--grau:#a6b8a6;--lv:#9ad9a0;--bar:#2f6b4c}
+#box{position:relative;width:880px;margin:8px;padding:10px 20px 9px;min-height:62px;background:rgba(var(--bg),.9);
+ border:2px solid var(--rand);outline:1px solid rgba(var(--bg),.9);outline-offset:3px;overflow:hidden}
+.row,#bar{position:relative}
+/* two slow waves behind the text; each repeats after half its width, so the loop has no seam */
+.w{position:absolute;left:0;top:-10%;width:200%;height:120%;filter:blur(9px);will-change:transform}
+#w1{opacity:.62;animation:flow 26s linear infinite}
+#w2{opacity:.5;animation:flow 38s linear infinite reverse}
+#w1 path{fill:var(--w1)}#w2 path{fill:var(--w2)}
+@keyframes flow{to{transform:translateX(-50%)}}
+.row{display:grid;grid-template-columns:70px 1fr 98px 114px 136px 84px;align-items:baseline;white-space:nowrap}
+.row>*{overflow:hidden;text-overflow:ellipsis}
+#now{font-size:24px;font-weight:800}
+#rec{font-size:15px;font-weight:600;color:var(--grau)}
+.tag{font-size:12px;color:var(--grau)}
+#cl{font-size:14px;font-weight:600;color:var(--grau);margin-left:10px}
+#lv{color:var(--lv)}
+#skull,#killer{color:var(--rot);text-align:right}
+#rec{grid-template-columns:70px 1fr 98px 114px 74px 146px}
+#rec #killer{opacity:.85;font-size:13px}
+#tm i{display:inline-block;width:.68em;text-align:center;font-style:normal}
+#tm i.c{width:.3em}
+#tm.pause{color:var(--grau);opacity:.8}
+#now.dead #nm,#now.dead #lv{color:var(--rot);opacity:.8}
+#bar{height:5px;margin:8px 0 7px;background:rgba(0,0,0,.45);border:1px solid var(--bar)}
+#fill{height:100%;width:0;background:linear-gradient(90deg,var(--bar),var(--lv));transition:width 1.2s ease-out}
+[hidden]{display:none!important}
+#fx{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+ font-size:38px;font-weight:800;letter-spacing:.14em;opacity:0;pointer-events:none}
+#fx.level{color:var(--lv);background:radial-gradient(ellipse,var(--w1),rgb(var(--bg)));animation:show 2.6s ease-out}
+#fx.record{color:#fff3cf;background:radial-gradient(ellipse,rgba(176,124,38,.98),rgba(70,46,14,.96));font-size:46px;letter-spacing:.06em;text-shadow:0 0 18px #ffcf6b;animation:slam 5s ease-out}
+#fx.death{color:#ff9a86;background:radial-gradient(ellipse,rgba(110,18,10,.97),rgba(30,6,4,.96));font-size:50px;letter-spacing:.08em;text-shadow:0 0 18px #ff2a12;animation:slam 6s ease-out}
+/* level 100: darkness, impact, then the text stays */
+#fx.hundred{flex-direction:column;color:#fff6d8;font-size:54px;line-height:1;letter-spacing:.1em;text-shadow:0 0 22px #ffb52e,0 0 60px #ff7a1a;
+ background:radial-gradient(ellipse,#8a4a10,#2a0d05 70%,#0a0302);animation:hundred 6.5s ease-out}
+#fx.hundred.hc{animation:hundredhc 10.5s linear}
+#fx small{font-size:17px;letter-spacing:.24em;margin-top:7px;color:#ffd98a;text-shadow:none}
+#box.beben{animation:beben 1.5s linear 3.5s}
+@keyframes hundred{0%{opacity:0;transform:scale(2.6)}5%{opacity:1;transform:scale(1)}85%{opacity:1}100%{opacity:0;transform:scale(1.04)}}
+@keyframes hundredhc{0%{opacity:0;filter:brightness(0)}5%{opacity:1;filter:brightness(0)}33.2%{opacity:1;filter:brightness(0);transform:scale(3)}
+ 33.4%{filter:brightness(5);transform:scale(1.5)}36%{filter:brightness(1.7);transform:scale(1)}42%{filter:brightness(1)}60%{filter:brightness(1.35)}75%{filter:brightness(1)}92%{opacity:1;transform:scale(1.05)}100%{opacity:0;transform:scale(1.06);filter:brightness(1)}}
+@keyframes beben{0%{transform:translate(-7px,5px)}7%{transform:translate(7px,-6px)}14%{transform:translate(-6px,-4px)}22%{transform:translate(6px,5px)}32%{transform:translate(-5px,3px)}45%{transform:translate(4px,-3px)}60%{transform:translate(-3px,2px)}78%{transform:translate(2px,-1px)}100%{transform:none}}
+@keyframes slam{0%{opacity:0;transform:scale(2.2)}4%{opacity:1;transform:scale(1)}5%{transform:translate(-9px,4px)}6%{transform:translate(8px,-4px)}7%{transform:translate(-5px,3px)}8%{transform:translate(4px,-2px)}9%{transform:none}80%{opacity:1}100%{opacity:0}}
+@keyframes show{0%{opacity:0;transform:scale(1.12)}10%{opacity:1;transform:scale(1)}78%{opacity:1}100%{opacity:0}}
+</style>
+<div id="box">
+ <svg class="w" id="w1" viewBox="0 0 1760 100" preserveAspectRatio="none"><path d="M0 60C147 10 293 10 440 60S733 110 880 60S1173 10 1320 60S1613 110 1760 60V100H0Z"/></svg>
+ <svg class="w" id="w2" viewBox="0 0 1760 100" preserveAspectRatio="none"><path d="M0 35C147 85 293 85 440 35S733 -15 880 35S1173 85 1320 35S1613 -15 1760 35V0H0Z"/></svg>
+ <div class="row" id="now"><span class="tag" id="tn"></span><span><span id="nm"></span><span id="cl"></span></span><span id="lv"></span><span id="ac"></span><span id="tm"></span><span id="skull"></span></div>
+ <div id="bar"><div id="fill"></div></div>
+ <div class="row" id="rec"><span class="tag" id="tr"></span><span id="bn"></span><span id="bl"></span><span id="ba"></span><span id="bt"></span><span id="killer"></span></div>
+ <div id="fx"></div>
+</div>
+<script>
+const $=i=>document.getElementById(i), two=n=>String(n).padStart(2,'0');
+const time=s=>Math.floor(s/3600)+':'+two(Math.floor(s/60)%60)+':'+two(Math.floor(s)%60);
+// one of the death and record words is picked at random; add or remove words as you like
+const TEXT={
+ de:{lv:'Lvl',now:'JETZT',rec:'REKORD',pause:'PAUSE',level:'LEVEL',
+  death:['ZERFETZT','AUSGELÖSCHT','VERNICHTET','HINGERICHTET','ABGESCHLACHTET','ZERMALMT'],
+  record:['REKORD ZERSCHMETTERT','REKORD PULVERISIERT','REKORD GESPRENGT','REKORD ZERTRÜMMERT']},
+ en:{lv:'Lvl',now:'NOW',rec:'RECORD',pause:'PAUSE',level:'LEVEL',
+  death:['SHREDDED','OBLITERATED','ANNIHILATED','EXECUTED','SLAUGHTERED','CRUSHED'],
+  record:['RECORD SMASHED','RECORD SHATTERED','RECORD OBLITERATED','RECORD DESTROYED']},
+ es:{lv:'Nv.',now:'AHORA',rec:'RÉCORD',pause:'PAUSA',level:'NIVEL',
+  death:['DESTROZADO','ANIQUILADO','EJECUTADO','MASACRADO','PULVERIZADO','TRITURADO'],
+  record:['RÉCORD DESTROZADO','RÉCORD PULVERIZADO','RÉCORD ANIQUILADO','RÉCORD REVENTADO']}};
+let L=TEXT.de;
+const last={};
+function word(kind){
+ const pool=L[kind].filter(w=>w!==last[kind]||L[kind].length===1);
+ last[kind]=pool[Math.floor(Math.random()*pool.length)];
+ return kind==='death'?'\u2620 '+last[kind]+' \u2620':last[kind];
+}
+const queue=[]; let busy=false, old=null;
+function play(kind,text){queue.push([kind,text]); if(!busy) next();}
+function next(){
+ const e=queue.shift(); busy=!!e; $('fx').className='';
+ if(e){void $('fx').offsetWidth; $('fx').innerHTML=e[1]; $('fx').className=e[0];}
+ $('box').classList.toggle('beben',!!e&&e[0]==='hundred hc');
+}
+$('fx').onanimationend=next;
+
+// The only sound of the overlay: a living hardcore character reaches level 100.
+// Made here from noise and tones: rumble, a short silence, impact at 3.5 s, fanfare.
+async function thunder(){
+ const R=48000,c=new OfflineAudioContext(2,R*10.5,R),hit=3.5;
+ const noise=c.createBuffer(2,R*10.5,R);
+ for(let k=0;k<2;k++){const d=noise.getChannelData(k);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;}
+ const mix=c.createGain(),drive=c.createWaveShaper(),curve=new Float32Array(2049);
+ for(let i=0;i<2049;i++)curve[i]=Math.tanh((i/1024-1)*2.2);
+ drive.curve=curve;drive.oversample='4x';mix.connect(drive).connect(c.destination);
+ const gain=(pts,to=mix)=>{const g=c.createGain();g.gain.setValueAtTime(0.0001,0);pts.forEach(([t,v],i)=>i?g.gain.exponentialRampToValueAtTime(Math.max(v,.0001),t):g.gain.setValueAtTime(Math.max(v,.0001),t));g.connect(to);return g;};
+ const hiss=(type,f,pts,q=.7)=>{const s=c.createBufferSource(),b=c.createBiquadFilter();s.buffer=noise;b.type=type;b.Q.value=q;b.frequency.setValueAtTime(f[0][1],0);f.forEach(([t,v],i)=>i?b.frequency.exponentialRampToValueAtTime(v,t):b.frequency.setValueAtTime(v,t));s.connect(b).connect(gain(pts));s.start();};
+ const tone=(type,f,pts,end,to)=>{const o=c.createOscillator();o.type=type;f.forEach(([t,v],i)=>i?o.frequency.exponentialRampToValueAtTime(v,t):o.frequency.setValueAtTime(v,t));o.connect(gain(pts,to));o.start(f[0][0]);o.stop(end);};
+ // rumble that swells and stops dead
+ hiss('lowpass',[[0,70],[3.2,650]],[[0,.02],[3.18,.55],[3.24,.0001]]);
+ tone('sine',[[0,32],[3.2,74]],[[0,.02],[3.18,.6],[3.24,.0001]],3.3);
+ tone('sawtooth',[[0,36],[3.2,146]],[[0,.004],[3.18,.13],[3.24,.0001]],3.3);
+ // impact
+ tone('sine',[[hit,190],[hit+.16,62],[hit+2.4,29]],[[hit,1.5],[hit+.5,.9],[hit+3,.0001]],hit+3.1);
+ tone('triangle',[[hit,95],[hit+.4,46]],[[hit,.8],[hit+1.2,.0001]],hit+1.3);
+ hiss('lowpass',[[hit,9000],[hit+.35,1300],[hit+3.5,110]],[[hit-.004,.0001],[hit,1.3],[hit+.25,.6],[hit+3.8,.0001]]);
+ hiss('highpass',[[hit,5200],[hit+1,7000]],[[hit-.004,.0001],[hit,.4],[hit+2.6,.0001]]);
+ hiss('lowpass',[[hit+.6,240],[hit+4,90]],[[hit+.5,.0001],[hit+.85,.7],[hit+1.3,.3],[hit+1.7,.55],[hit+4.4,.0001]]);
+ // fanfare: three short calls and a long chord
+ const brass=c.createBiquadFilter();brass.type='lowpass';brass.frequency.value=2600;brass.connect(mix);
+ const horn=(t,len,notes,v)=>notes.forEach(n=>[-5,0,6].forEach(d=>{const f=440*2**((n-69)/12)*2**(d/1200);tone('sawtooth',[[t,f]],[[t,.0001],[t+.03,v],[t+len*.7,v*.7],[t+len,.0001]],t+len+.02,brass);}));
+ horn(hit+.95,.2,[50,57,62],.075);horn(hit+1.17,.2,[50,57,62],.075);horn(hit+1.39,.2,[50,57,62],.075);
+ horn(hit+1.62,.62,[46,58,65,70],.07);horn(hit+2.26,.62,[48,60,67,72],.07);horn(hit+2.92,3.9,[38,50,57,62,66,69,74],.06);
+ const out=await c.startRendering();
+ let peak=0;for(let k=0;k<2;k++)for(const x of out.getChannelData(k))peak=Math.max(peak,Math.abs(x));
+ for(let k=0;k<2;k++){const d=out.getChannelData(k);for(let i=0;i<d.length;i++)d[i]*=.65/peak;}   // loud, but never clipping
+ return out;
+}
+async function hundred(s){
+ const text=L.level+' 100<small>HARDCORE \u00b7 '+time(s.secs)+'</small>';
+ let start=()=>{};
+ try{const b=await thunder(),a=new AudioContext();await Promise.race([a.resume(),new Promise(r=>setTimeout(r,500))]);
+  start=()=>{const n=a.createBufferSource();n.buffer=b;n.connect(a.destination);n.onended=()=>a.close();n.start();};}catch(e){}
+ queue.length=0;busy=true;queue.push(['hundred hc',text]);next();start();
+}
+function effects(s){
+ // a different character is a switch, not a level-up; a click in the window is no event either
+ const same=old&&s.edit===old.edit&&(old.name===s.name||old.fresh);
+ if(same&&s.deaths>old.deaths) play('death',word('death'));
+ else if(same&&old.best&&!s.best&&s.level>old.level&&s.level<100) play('record',word('record'));
+ else if(same&&s.level>old.level&&s.level<100) play('level',L.level+' '+s.level);
+ if(old&&s.hundred>old.hundred) hundred(s);
+ else if(same&&s.level===100&&old.level<100) play('hundred',L.level+' 100<small>'+time(s.secs)+'</small>');
+ if(old&&s.test>old.test){play('level',L.level+' '+(s.level+1));play('record',word('record'));play('death',word('death'));}
+ old=s;
+}
+async function tick(){
+ try{const s=await (await fetch('/data',{cache:'no-store'})).json(),b=s.best;
+  L=TEXT[s.lang]||TEXT.de; document.documentElement.className=s.look; $('tn').textContent=L.now; $('tr').textContent=L.rec;
+  $('nm').textContent=s.name; $('cl').textContent=[s.cls,s.ssf?'SSF':''].filter(Boolean).join(' \u00b7 '); $('lv').textContent=L.lv+' '+s.level; $('ac').textContent=s.act;
+  $('now').classList.toggle('dead',s.dead); $('tm').classList.toggle('pause',s.paused);
+  if(s.paused) $('tm').textContent=L.pause;
+  else $('tm').innerHTML=[...time(s.secs)].map(c=>c===':'?'<i class="c">:</i>':'<i>'+c+'</i>').join('');
+  $('skull').textContent='\u2620 '+s.deaths;
+  $('bar').hidden=$('rec').hidden=!b;   // nobody left to beat
+  if(b){$('fill').style.width=Math.min(100,100*s.level/Math.max(1,b.level))+'%';
+  $('bn').textContent=b.name; $('bl').textContent=L.lv+' '+b.level; $('ba').textContent=b.act; $('bt').textContent=time(b.secs);
+  $('killer').textContent=b.killer?'\u2020 '+b.killer:'';}
+  effects(s);}catch(e){}
+}
+setInterval(tick,500); tick();
+</script>
